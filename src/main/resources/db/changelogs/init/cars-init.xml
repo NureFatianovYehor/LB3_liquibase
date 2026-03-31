@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-cars-table" author="fatianov">
+        <createTable tableName="cars">
+            <column name="id" type="UNIQUEIDENTIFIER">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="brand" type="VARCHAR(100)"/>
+            <column name="model" type="VARCHAR(100)"/>
+            <column name="year" type="VARCHAR(10)"/>
+            <column name="price" type="DECIMAL(12,2)"/>
+            <column name="mileage" type="INT"/>
+            <column name="fuel_type" type="VARCHAR(50)"/>
+            <column name="transmission" type="VARCHAR(50)"/>
+            <column name="created_at" type="DATETIME2"/>
+            <column name="body_type" type="VARCHAR(50)"/>
+            <column name="drive_type" type="VARCHAR(50)"/>
+            <column name="acceleration" type="DECIMAL(5,2)"/>
+            <column name="max_speed" type="INT"/>
+            <column name="color" type="VARCHAR(50)"/>
+            <column name="power" type="VARCHAR(50)"/>
+            <column name="images" type="VARCHAR(1000)"/>
+        </createTable>
+
+        <createIndex tableName="cars" indexName="idx_cars_brand">
+            <column name="brand"/>
+        </createIndex>
+
+        <createIndex tableName="cars" indexName="idx_cars_model">
+            <column name="model"/>
+        </createIndex>
+
+        <createIndex tableName="cars" indexName="idx_cars_price">
+            <column name="price"/>
+        </createIndex>
+
+        <sql>
+            INSERT INTO dbo.tables
+            (db_, name, type, author, version, service, description, column_count, created_at, last_update_at)
+            VALUES
+            ('liquibase_lab', 'cars', 'DATA_TABLE', 'fatianov', 1, 'CAR_SERVICE',
+             'Table for storing cars',
+             (SELECT COUNT(*) FROM sys.columns WHERE object_id = OBJECT_ID('cars')),
+             SYSUTCDATETIME(), NULL);
+        </sql>
+
+        <rollback>
+            <sql>DELETE FROM dbo.tables WHERE name = 'cars';</sql>
+            <dropTable tableName="cars"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
