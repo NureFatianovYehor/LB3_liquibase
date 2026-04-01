@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="101-insert-users" author="miros">
+
+        <preConditions onFail="HALT">
+            <tableExists tableName="users"/>
+        </preConditions>
+
+        <insert tableName="users">
+            <column name="email" value="ivanov@test.com"/>
+            <column name="username" value="ivanov"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="email" value="petrov@test.com"/>
+            <column name="username" value="petrov"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="users">
+                <where>email IN ('ivanov@test.com','petrov@test.com')</where>
+            </delete>
+        </rollback>
+
+    </changeSet>
+</databaseChangeLog>
