@@ -5,7 +5,7 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
         https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-    <changeSet id="101-insert-users" author="miros">
+    <changeSet id="101-insert-users" author="los">
 
         <preConditions onFail="HALT">
             <tableExists tableName="users"/>
